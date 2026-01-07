@@ -36,7 +36,7 @@ export RUSTFLAGS="-L/opt/homebrew/opt/openssl@3/lib"
 cargo build -p sequoia-openpgp --no-default-features --features crypto-openssl,compression
 
 # Test PQC algorithms
-cargo test -p sequoia-openpgp --no-default-features --features crypto-openssl,compression --lib -- mldsa slhdsa
+cargo test -p sequoia-openpgp --no-default-features --features crypto-openssl,compression --lib -- --mldsa -- --slhdsa
 ```
 
 ## ✅ Implemented Algorithms
