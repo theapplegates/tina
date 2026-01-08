@@ -92,9 +92,6 @@ pub enum CipherSuite {
     /// Composite signature algorithm MLDSA78+Ed448, and composite
     /// KEM MLKEM1024+X448.
     MLDSA87_Ed448,
-    /// Stateless hash-based signature algorithm SLHDSA256s, and composite
-    /// KEM MLKEM1024+X448.
-    SLHDSA256s_MLKEM1024_X448,
 
     // If you add a variant here, be sure to update
     // CipherSuite::variants below.
@@ -113,7 +110,7 @@ impl CipherSuite {
         use CipherSuite::*;
 
         [ Cv25519, RSA3k, P256, P384, P521, RSA2k, RSA4k,
-          Ed25519_MLKEM768, MLDSA65_Ed25519, MLDSA87_Ed448, SLHDSA256s_MLKEM1024_X448 ]
+          Ed25519_MLKEM768, MLDSA65_Ed25519, MLDSA87_Ed448 ]
             .into_iter()
     }
 
@@ -178,10 +175,6 @@ impl CipherSuite {
             }
             MLDSA87_Ed448 => {
                 check_pk!(PublicKeyAlgorithm::MLDSA87_Ed448);
-                check_pk!(PublicKeyAlgorithm::MLKEM1024_X448);
-            }
-            SLHDSA256s_MLKEM1024_X448 => {
-                check_pk!(PublicKeyAlgorithm::SLHDSA256s);
                 check_pk!(PublicKeyAlgorithm::MLKEM1024_X448);
             }
         }
@@ -391,8 +384,6 @@ impl PublicKeyAlgorithmSpecification {
                 PublicKeyAlgorithmSpecification::MLKEM768_X25519,
             CipherSuite::MLDSA87_Ed448 =>
                 PublicKeyAlgorithmSpecification::MLKEM1024_X448,
-            CipherSuite::SLHDSA256s_MLKEM1024_X448 =>
-                PublicKeyAlgorithmSpecification::MLKEM1024_X448,
          }
     }
 
@@ -418,8 +409,6 @@ impl PublicKeyAlgorithmSpecification {
                 PublicKeyAlgorithmSpecification::MLDSA65_Ed25519,
             CipherSuite::MLDSA87_Ed448 =>
                 PublicKeyAlgorithmSpecification::MLDSA87_Ed448,
-            CipherSuite::SLHDSA256s_MLKEM1024_X448 =>
-                PublicKeyAlgorithmSpecification::SLHDSA256s,
 
         }
     }
